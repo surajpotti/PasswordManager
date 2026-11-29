@@ -65,7 +65,7 @@ public class DeletePage extends JFrame {
 		//Clears all references for the fields, if created.
 		getContentPane().removeAll();
 		setTitle("Edit Entry");
-		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+
 		setBounds(0, -11, 547, 368);
 		clearAll();
 		setLocationRelativeTo(null);
@@ -175,8 +175,10 @@ public class DeletePage extends JFrame {
 				if(!updAppNameField.getText().isEmpty() && !updEmailAddField.getText().isEmpty()){
 	
 					int response = JOptionPane.showConfirmDialog(btnDelete, "Are you sure?");
-					if(response == JOptionPane.YES_OPTION)
+					if(response == JOptionPane.YES_OPTION) {
 						JOptionPane.showMessageDialog(null, passObj.deletePasswordEntry(updAppNameField.getText(),updEmailAddField.getText()));
+						clearAll();
+					}
 					else
 						return;
 				}else {

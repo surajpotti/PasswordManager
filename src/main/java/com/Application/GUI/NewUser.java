@@ -203,8 +203,9 @@ public class NewUser extends JDialog {
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						clearAll();
-						dispose();
-						//setVisible(false);
+
+						setVisible(false);
+
 						previousFrame.setVisible(true);
 					}
 				});
@@ -220,30 +221,18 @@ public class NewUser extends JDialog {
 	}
 
 	private void clearAll() {
-		System.out.println("Name: " + yourNameField +
-							"Username: " + usernameField +
-							"Password: " +passwordField +
-							"CnfPassword: " + cnfPasswordField);
 		
 		if(yourNameField!= null 
 				|| usernameField!= null
 				|| passwordField!=null 
 				|| cnfPasswordField!=null) {
-//			System.out.print("Before sanitizing");
-//			System.out.println("Name: " + yourNameField.getText() +
-//					"Username: " + usernameField.getText() +
-//					"Password: " + new String(passwordField.getPassword()) +
-//					"CnfPassword: " + new String(cnfPasswordField.getPassword()));
 			yourNameField.setText("");
 			usernameField.setText("");
 			passwordField.setText("");
 			cnfPasswordField.setText("");
-//			System.out.print("After sanitizing");
-//			System.out.println("Name: " + yourNameField.getText() +
-//					"Username: " + usernameField.getText() +
-//					"Password: " + new String(passwordField.getPassword()) +
-//					"CnfPassword: " + new String(cnfPasswordField.getPassword()));
 			return;
 		}
 	}
+	
+
 }

@@ -67,7 +67,6 @@ public class SignInPage extends JFrame {
 		//Clears all references for the fields, if created.
 		contentPane.removeAll();
 		setTitle("Sign In");
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -109,7 +108,7 @@ public class SignInPage extends JFrame {
 						case 2:
 							JOptionPane.showMessageDialog(null, "Correct username and password");
 							clearAll();
-							SignInPage.this.dispose();
+							setVisible(false);
 							userPage.initialize(SignInPage.this);
 							userPage.setVisible(true);
 							break;
@@ -136,20 +135,19 @@ public class SignInPage extends JFrame {
 				clearAll();
 				setVisible(false);
 				previousFrame.setVisible(true);
+
 			}
 		});
 		contentPane.add(btnCancel, "4, 6, center, center");
 		
 	}
 
-	
-	protected void callCancelMethod(JFrame previousFrame) {
-		
-	}
-	
+
 	protected void clearAll() {
+		if(usernameTxtField!=null && passwordTxtField!=null) {
 		usernameTxtField.setText("");
 		passwordTxtField.setText("");
+		}
 	}
 
 }
