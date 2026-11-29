@@ -64,13 +64,14 @@ public class EditPage extends JFrame {
 	 */
 	public EditPage() {
 		super();
-		//initialize();
 	}
 	
-	public void initialize() {
+	public void initialize(JFrame previousFrame) {
 		
+		//Clears all references for the fields, if created.
+		getContentPane().removeAll();
 		setTitle("Edit Entry");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		//setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		setBounds(100, 100, 543, 441);
 		setLocationRelativeTo(null);
 		JLabel lblAppName = new JLabel("Application Name");
@@ -185,6 +186,11 @@ public class EditPage extends JFrame {
 		
 		
 		JButton btnReset = new JButton("Reset");
+		btnReset.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				clearAll();
+			}
+		});
 		btnReset.setBounds(11, 346, 120, 23);
 		getContentPane().add(btnReset);
 		
@@ -197,18 +203,39 @@ public class EditPage extends JFrame {
 					&& (!passwordFieldStr.isEmpty() && !cnfPasswordFieldStr.isEmpty())
 					&& passwordFieldStr.toLowerCase().equals(cnfPasswordFieldStr.toLowerCase()))){
 					JOptionPane.showMessageDialog(null, passObj.updatePasswordEntry(updAppNameField.getText(),updEmailAddField.getText(),passwordFieldStr));
+					
 				}else {
 					JOptionPane.showMessageDialog(null, "Incorrect input please check and update.");
 				}
-		
+				clearAll();
 			}
 		});
 		btnUpdate.setBounds(141, 346, 148, 23);
 		getContentPane().add(btnUpdate);
 		
+		JButton btnCancel = new JButton("Cancel");
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				clearAll();
+				setVisible(false);
+				previousFrame.setVisible(true);
+			}
+		});
+		btnCancel.setBounds(371, 346, 89, 23);
+		getContentPane().add(btnCancel);
 		
 	}
 	
-	
-	
+	private void clearAll() {
+		if(appNameField!=null && emailAddField!=null
+				&& updAppNameField!=null && updEmailAddField!=null && passwordField.getPassword()!=null
+				&& cnfPasswordField.getPassword()!=null) {
+			appNameField.setText("");
+			emailAddField.setText("");
+			updAppNameField.setText("");
+			updEmailAddField.setText("");
+			cnfPasswordField.setText("");
+		}
+		return;
+	}
 }

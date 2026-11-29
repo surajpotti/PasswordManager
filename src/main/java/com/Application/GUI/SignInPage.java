@@ -26,10 +26,10 @@ import javax.swing.JPasswordField;
 public class SignInPage extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
 	private JTextField usernameTxtField;
 	private JButton btnCancel;
 	private JPasswordField passwordTxtField;
+	private final JPanel contentPane = new JPanel();
 	
 	@Autowired
 	private SignInManager signInObj;
@@ -64,10 +64,11 @@ public class SignInPage extends JFrame {
 	
 	public void intialize(JFrame previousFrame) {
 		
+		//Clears all references for the fields, if created.
+		contentPane.removeAll();
 		setTitle("Sign In");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
-		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new FormLayout(new ColumnSpec[] {
@@ -132,7 +133,9 @@ public class SignInPage extends JFrame {
 		btnCancel = new JButton("Cancel");
 		btnCancel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				callCancelMethod(previousFrame);
+				clearAll();
+				setVisible(false);
+				previousFrame.setVisible(true);
 			}
 		});
 		contentPane.add(btnCancel, "4, 6, center, center");
@@ -141,8 +144,7 @@ public class SignInPage extends JFrame {
 
 	
 	protected void callCancelMethod(JFrame previousFrame) {
-		this.dispose();
-		previousFrame.setVisible(true);
+		
 	}
 	
 	protected void clearAll() {

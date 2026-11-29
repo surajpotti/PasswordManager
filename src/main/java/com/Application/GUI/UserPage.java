@@ -65,8 +65,8 @@ public class UserPage extends JFrame {
 		JButton btnAddNew = new JButton("Add New");
 		btnAddNew.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				userDialogObj.setVisible(true);
 				userDialogObj.initialize();
+				userDialogObj.setVisible(true);
 			}
 		});
 		contentPane.setLayout(new GridLayout(0, 1, 0, 0));
@@ -76,7 +76,7 @@ public class UserPage extends JFrame {
 		JButton btnEdit = new JButton("Edit Entry");
 		btnEdit.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				updPageObj.initialize();
+				updPageObj.initialize(UserPage.this);
 				updPageObj.setVisible(true);
 			}
 		});
@@ -109,4 +109,7 @@ public class UserPage extends JFrame {
 		});
 		contentPane.add(btnSignOut);
 	}
+	
+	
+	
 }

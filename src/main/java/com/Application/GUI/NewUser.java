@@ -38,6 +38,8 @@ public class NewUser extends JDialog {
 	@Autowired
 	SignInManager signInManagerObj;
 
+	
+	
 	/**
 	 * Launch the application.
 	 */
@@ -59,8 +61,11 @@ public class NewUser extends JDialog {
 	}
 	
 	public void initialize(JFrame previousFrame) {
-		clearAll();
+		//Clears all references for the fields, if created.
+		contentPanel.removeAll();
 		setBounds(100, 100, 450, 300);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -199,6 +204,7 @@ public class NewUser extends JDialog {
 					public void actionPerformed(ActionEvent e) {
 						clearAll();
 						dispose();
+						//setVisible(false);
 						previousFrame.setVisible(true);
 					}
 				});
@@ -209,14 +215,35 @@ public class NewUser extends JDialog {
 		}
 	}
 	
+	protected void garbageCollector() {
+		
+	}
+
 	private void clearAll() {
-		if(yourNameField!= null && usernameField!= null
-				&& passwordField!=null && cnfPasswordField!=null) {
+		System.out.println("Name: " + yourNameField +
+							"Username: " + usernameField +
+							"Password: " +passwordField +
+							"CnfPassword: " + cnfPasswordField);
+		
+		if(yourNameField!= null 
+				|| usernameField!= null
+				|| passwordField!=null 
+				|| cnfPasswordField!=null) {
+//			System.out.print("Before sanitizing");
+//			System.out.println("Name: " + yourNameField.getText() +
+//					"Username: " + usernameField.getText() +
+//					"Password: " + new String(passwordField.getPassword()) +
+//					"CnfPassword: " + new String(cnfPasswordField.getPassword()));
 			yourNameField.setText("");
 			usernameField.setText("");
 			passwordField.setText("");
 			cnfPasswordField.setText("");
+//			System.out.print("After sanitizing");
+//			System.out.println("Name: " + yourNameField.getText() +
+//					"Username: " + usernameField.getText() +
+//					"Password: " + new String(passwordField.getPassword()) +
+//					"CnfPassword: " + new String(cnfPasswordField.getPassword()));
+			return;
 		}
-		return;
 	}
 }

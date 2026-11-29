@@ -72,7 +72,6 @@ public class PasswordManagerApp {
 		createBtn.setBackground(UIManager.getColor("Button.darkShadow"));
 		createBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				frmPasswordManager.setVisible(false);
 				newUserObj.initialize(frmPasswordManager);
 				newUserObj.setVisible(true);
 			}
@@ -83,7 +82,6 @@ public class PasswordManagerApp {
 		signInBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(signInManagerObj.checkProfileCounter()) {
-					frmPasswordManager.setVisible(false);
 					signInPageObj.intialize(frmPasswordManager);
 					signInPageObj.setVisible(true);
 				}else {

@@ -85,7 +85,9 @@ public class NewEntryPage extends JDialog {
 	}
 	
 	public void initialize() {
-		clearAll();
+		
+		//Clears all references for the fields, if created.
+		contentPanel.removeAll();
 		setBounds(100, 100, 450, 300);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -228,10 +230,7 @@ public class NewEntryPage extends JDialog {
 					JButton btnNewButton = new JButton("Reset");
 					btnNewButton.addActionListener(new ActionListener() {
 						public void actionPerformed(ActionEvent e) {
-							applicationNameField.setText("");
-							emailAddressField.setText("");
-							passwordField.setText("");
-							confirmPasswordField.setText("");
+							clearAll();
 						}
 					});
 					buttonPane.add(btnNewButton);
@@ -242,7 +241,7 @@ public class NewEntryPage extends JDialog {
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						clearAll();
-						NewEntryPage.this.dispose();
+						setVisible(false);
 						
 					}
 				});
