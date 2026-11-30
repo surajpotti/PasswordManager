@@ -77,11 +77,13 @@ public class SignInManager {
    
  
    public String createNewUser(String name, String username, String password) {
-	   if(!userProfileObj.getAllUsers().containsKey(name)) {
+	   if(!userProfileObj.getAllUsers().containsKey(username)) {
 		   if(userProfileObj.saveOrUpdateUser(name, username, password)) {
 			   appConfigObj.updatepProfileCounter();
 		   	return "Profile created for the: " + name;
 		   }
+	   }else {
+		   return "The username already exists, please check again.";
 	   }
 	   return "Could not create profile for : " + name;
    }

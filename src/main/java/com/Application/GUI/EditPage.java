@@ -92,16 +92,17 @@ public class EditPage extends JFrame {
 		
 		DefaultTableModel tableModel = new DefaultTableModel(new String[]{"Status"}, 0);
         
-        // 2. Add the DEFAULT placeholder row
+
+		// 2. Add the DEFAULT placeholder row
         tableModel.addRow(new Object[]{"No records to show"});
        
 		JButton btnNewButton = new JButton("Search");
 		btnNewButton.setBounds(209, 133, 65, 23);
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				tableModel.setRowCount(0);
 				searchedResults = passObj.searchForRecords(appNameField.getText(), emailAddField.getText());
 				if(!searchedResults.isEmpty()) {
+					tableModel.setRowCount(0);
 					tableModel.setColumnCount(0);
 					String[] columns = {"Date of Creation","Application Name", "Email ID", "Application Type", "Last Password", "Latest Password"};
 					tableModel.setColumnIdentifiers(columns);

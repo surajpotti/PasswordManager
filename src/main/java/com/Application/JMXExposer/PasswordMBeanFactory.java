@@ -20,6 +20,8 @@ import org.springframework.stereotype.Service;
 
 import com.Application.FeatureClasses.Password;
 
+
+@Deprecated
 @Service
 public class PasswordMBeanFactory{
 	

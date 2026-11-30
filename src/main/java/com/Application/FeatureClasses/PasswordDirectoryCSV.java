@@ -22,8 +22,8 @@ import com.Application.POJO.PasswordPOJO;
 import com.Application.interfaces.PasswordCSVInterface;
 
 
-@Component
-public class PasswordDirectory implements PasswordCSVInterface{
+
+public class PasswordDirectoryCSV implements PasswordCSVInterface{
 	
 	private static final String passwordDirectory = "passwordDirectory.csv";
 	private List<PasswordPOJO> passwordEntries;
@@ -44,7 +44,7 @@ public class PasswordDirectory implements PasswordCSVInterface{
 		
 	}
 	
-	public PasswordDirectory() {
+	public PasswordDirectoryCSV() {
 		super();
 		this.passwordEntries = new ArrayList<PasswordPOJO>();
 		createCSV();

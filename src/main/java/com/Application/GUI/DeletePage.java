@@ -93,8 +93,8 @@ public class DeletePage extends JFrame {
 		btnNewButton.setBounds(209, 133, 65, 23);
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				tableModel.setRowCount(0);
 				if(!passObj.searchForRecords(appNameField.getText(), emailAddField.getText()).isEmpty()) {
+					tableModel.setRowCount(0);
 					tableModel.setColumnCount(0);
 					String[] columns = {"Date of Creation","Application Name", "Email ID", "Application Type", "Last Password", "Latest Password"};
 					tableModel.setColumnIdentifiers(columns);

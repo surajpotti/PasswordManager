@@ -17,8 +17,11 @@ public class Password implements PasswordInterface{
 
 	
 
+//	@Autowired
+//	PasswordDirectoryCSV passwordDir;
+	
 	@Autowired
-	PasswordDirectory passwordDir;
+	PasswordDirectorySml passwordDir;
 	
 	@Autowired
 	SignInManager signIn;
@@ -61,6 +64,7 @@ public class Password implements PasswordInterface{
 	
     @ManagedOperation(description = "View all current CSV records inside JConsole")
     public List<PasswordPOJO> showAllRecords() {
+    	
     	return passwordDir.getPasswordEntries();
     	
 //        try {
