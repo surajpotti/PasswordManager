@@ -1,6 +1,7 @@
 package com.Application.FeatureClasses;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardOpenOption;
@@ -17,7 +18,9 @@ import com.Application.interfaces.PasswordSmlInterface;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.MappingIterator;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SequenceWriter;
 import com.fasterxml.jackson.dataformat.smile.SmileFactory;
 
 
@@ -88,25 +91,6 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 
 
 
-	/**
-	 * @return the passDirectoryFile
-	 */
-	public File getPassDirectoryFile() {
-		return passDirectoryFile;
-	}
-
-
-
-
-	/**
-	 * @param passDirectoryFile the passDirectoryFile to set
-	 */
-	public void setPassDirectoryFile(File passDirectoryFile) {
-		this.passDirectoryFile = passDirectoryFile;
-	}
-
-
-
 
 	/**
 	 * @return the smileMapper
@@ -121,7 +105,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 	public PasswordDirectorySml() {
 		System.out.println("Calling PasswordDirectorySml constructor.");
 		System.out.println(createSmlFile());
-		System.out.println(getPassDirectoryFile().getAbsolutePath());
+		System.out.println(passDirectoryFile.getAbsolutePath());
 		initalizeListFromSml();
 		System.out.println(getPasswordEntries());
 	}
@@ -131,15 +115,17 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 	
 	@Override
 	public String createSmlFile() {
-		if(passDirectoryFile == null) {
-			setPassDirectoryFile(new File(passwordDirectoryPath));
+		try {
+			passDirectoryFile = new File(passwordDirectoryPath);
+			if(!passDirectoryFile.exists()) {
+				passDirectoryFile.createNewFile();
+				return "New file created for user";
+			}else {
+				return "File already exists, skipping creation.";
+			}
+		}catch(IOException e) {
+			return e.getMessage();
 		}
-		else if(passDirectoryFile.exists()) {
-			return "File already exists, skipping creation";
-		}else {
-			setPassDirectoryFile(new File(passwordDirectoryPath));
-		}
-		return "File created for user.";
 	}
 
 
@@ -151,11 +137,17 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 		if(!checkForExistingEntry(passwordEntry)) {
 			byte[] smileBytes;
 			try {
-				smileBytes = SMILE_MAPPER.writeValueAsBytes(passwordEntry);
-		        // 2. Deserialize Smile binary bytes back to object
-				PasswordPOJO deserializedUser = SMILE_MAPPER.readValue(smileBytes, PasswordPOJO.class);
-				SMILE_MAPPER.writeValue(getPassDirectoryFile(), deserializedUser);
-				getPasswordEntries().add(deserializedUser);
+//				smileBytes = SMILE_MAPPER.writeValueAsBytes(passwordEntry);
+//		        // 2. Deserialize Smile binary bytes back to object
+//				PasswordPOJO deserializedUser = SMILE_MAPPER.readValue(smileBytes, PasswordPOJO.class);
+//				SMILE_MAPPER.writeValue(passDirectoryFile, deserializedUser);
+//				getPasswordEntries().add(deserializedUser);
+				
+				try (FileOutputStream fos = new FileOutputStream(passDirectoryFile, true);
+					     SequenceWriter writer = SMILE_MAPPER.writer().writeValues(fos)) {
+					    writer.write(passwordEntry);
+				}
+				getPasswordEntries().add(passwordEntry);
 				return true;
 			} catch (JsonProcessingException e) {
 				// TODO Auto-generated catch block
@@ -188,7 +180,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 		            	record.setDateOfCreation(new Date().toString());
 		     
 		                if (updatedPassword != null) record.setPassword(updatedPassword);
-		                SMILE_MAPPER.writeValue(getPassDirectoryFile(), record);
+		                SMILE_MAPPER.writeValue(passDirectoryFile, record);
 		                return true; // Exit loop once the target row is updated
 		            }
 		            
@@ -230,11 +222,11 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 
 	@Override
 	public boolean initalizeListFromSml() {
-		setPasswordEntries(new ArrayList<PasswordPOJO>());
-		if(getPassDirectoryFile().exists()) {
+		if(passDirectoryFile.exists() && passDirectoryFile.length()>0) {
 			try {
-				passwordEntries = SMILE_MAPPER.readValue(getPassDirectoryFile().toPath().toFile(), new TypeReference<ArrayList<PasswordPOJO>>() {});
-				return true;
+				try (MappingIterator<PasswordPOJO> it = SMILE_MAPPER.readerFor(PasswordPOJO.class).readValues(passDirectoryFile)) {
+			        setPasswordEntries(it.readAll());
+			    }
 			} catch (JsonProcessingException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -258,7 +250,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 	@Override
 	public boolean writeBackToFile(PasswordPOJO passwrodEntry) {
 		try {
-			SMILE_MAPPER.writeValue(getPassDirectoryFile(), passwrodEntry);
+			SMILE_MAPPER.writeValue(passDirectoryFile, passwrodEntry);
 			return true;
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -343,7 +335,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 		System.out.println(getPasswordEntries());
         try {
         	byte[] smileBytes = SMILE_MAPPER.writeValueAsBytes(getPasswordEntries());
-			Files.write(getPassDirectoryFile().toPath(), smileBytes, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+			Files.write(passDirectoryFile.toPath(), smileBytes, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
 			return true;
         } catch (IOException e) {
 			// TODO Auto-generated catch block
