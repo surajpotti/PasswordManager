@@ -48,6 +48,7 @@ public class PasswordLedger extends JFrame {
 	
 	
 	public void initialize() {
+		getContentPane().removeAll();
 		setTitle("Password Ledger");
 		setBounds(100, 100, 450, 300);
 		getContentPane().setLayout(null);

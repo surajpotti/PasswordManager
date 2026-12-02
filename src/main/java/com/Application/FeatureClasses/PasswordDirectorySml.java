@@ -16,12 +16,13 @@ import org.springframework.stereotype.Component;
 import com.Application.POJO.PasswordPOJO;
 import com.Application.interfaces.PasswordSmlInterface;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MappingIterator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SequenceWriter;
 import com.fasterxml.jackson.dataformat.smile.SmileFactory;
+import com.fasterxml.jackson.dataformat.smile.SmileGenerator;
+import com.fasterxml.jackson.dataformat.smile.databind.SmileMapper;
 
 
 @Component
@@ -31,12 +32,14 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 	private static boolean APP_RUNNING_STATUS = false;
 	
 	//Mapper object is also accepting single password entry in the file.
-	private static final ObjectMapper SMILE_MAPPER = new ObjectMapper(new SmileFactory())
-            .enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
+	
+	
+	//private static final ObjectMapper SMILE_MAPPER = new ObjectMapper(new SmileFactory())
+    //        .enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
 	private File passDirectoryFile;
 	private static final String EMAIL_REGEX;
 	private static final Pattern EMAIL_PATTERN;
-
+	private static SmileMapper SMILE_MAPPER;
 	private List<PasswordPOJO> passwordEntries;
 	
 	static {
@@ -45,7 +48,11 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 		        "(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
 	    // Pre-compile the pattern for optimal performance
 		EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
-		
+		SmileFactory factory = SmileFactory.builder()
+			    .enable(SmileGenerator.Feature.CHECK_SHARED_STRING_VALUES)
+			    .build();
+
+		SMILE_MAPPER = new SmileMapper(factory);
 		
 	}
 	
@@ -135,7 +142,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 	public boolean addNewEntry(PasswordPOJO passwordEntry) {
 		
 		if(!checkForExistingEntry(passwordEntry)) {
-			byte[] smileBytes;
+			//byte[] smileBytes;
 			try {
 //				smileBytes = SMILE_MAPPER.writeValueAsBytes(passwordEntry);
 //		        // 2. Deserialize Smile binary bytes back to object
@@ -207,9 +214,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 			     while(itr.hasNext()) {
 			    	 PasswordPOJO current = itr.next();   	 
 					 if(escapeSpecialCharacters(current.getApplicationName()).equals(passwordEntry.getApplicationName()) &&
-						escapeSpecialCharacters(current.getEmailAddress()).equals(passwordEntry.getEmailAddress()) &&
-						escapeSpecialCharacters(current.getApplicationType()).equals(passwordEntry.getApplicationType()) &&
-						escapeSpecialCharacters(current.getPassword()).equals(passwordEntry.getPassword())) {
+						escapeSpecialCharacters(current.getEmailAddress()).equals(passwordEntry.getEmailAddress())) {
 						 System.out.println("The entry is a duplicate");
 						 return true;
 					 }
@@ -222,6 +227,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 
 	@Override
 	public boolean initalizeListFromSml() {
+		passwordEntries = new ArrayList<PasswordPOJO>();
 		if(passDirectoryFile.exists() && passDirectoryFile.length()>0) {
 			try {
 				try (MappingIterator<PasswordPOJO> it = SMILE_MAPPER.readerFor(PasswordPOJO.class).readValues(passDirectoryFile)) {
@@ -318,6 +324,7 @@ public class PasswordDirectorySml implements PasswordSmlInterface {
 	        }
 	        
 	        getPasswordEntries().remove(deleteEntry);
+	        
 	        saveFile();
 	        if (!recordFound) {
 	            System.err.print("Record was not found in the CSV.");

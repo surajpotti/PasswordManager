@@ -215,11 +215,6 @@ public class NewUser extends JDialog {
 			}
 		}
 	}
-	
-	protected void garbageCollector() {
-		
-	}
-
 	private void clearAll() {
 		
 		if(yourNameField!= null 

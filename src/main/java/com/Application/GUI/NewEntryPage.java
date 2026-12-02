@@ -33,7 +33,6 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.JComboBox;
 
 import java.awt.BorderLayout;
-import java.awt.CardLayout;
 import org.eclipse.wb.swing.FocusTraversalOnArray;
 
 @Component
@@ -211,19 +210,26 @@ public class NewEntryPage extends JDialog {
 				okCreate = new JButton("Create");
 				okCreate.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
+						if(!applicationNameField.getText().isEmpty() && !emailAddressField.getText().isEmpty()
+								&& passwordField.getPassword().length!=0 && confirmPasswordField.getPassword().length!=0) {
 						
-						
-						String passwordFieldStr = new String(passwordField.getPassword());
-						String cnfPasswordFieldStr =  new String(confirmPasswordField.getPassword());
-						if(passwordFieldStr.equals(cnfPasswordFieldStr)) {
-							JOptionPane.showMessageDialog(null, passwordObj.addPasswordToDB(applicationNameField.getText(), emailAddressField.getText(), comboBox.getSelectedItem().toString(), passwordFieldStr));
+							String passwordFieldStr = new String(passwordField.getPassword());
+							String cnfPasswordFieldStr =  new String(confirmPasswordField.getPassword());
+							if(passwordFieldStr.equals(cnfPasswordFieldStr)) {
+								JOptionPane.showMessageDialog(null, passwordObj.addPasswordToDB(applicationNameField.getText(), emailAddressField.getText(), comboBox.getSelectedItem().toString(), passwordFieldStr));
+								clearAll();
+							
+							}else {
+								JOptionPane.showMessageDialog(null, "The password doesn't match. Please check it again.");
+							}
 							clearAll();
-						
 						}else {
-							JOptionPane.showMessageDialog(null, "The password doesn't match. Please check it again.");
+							JOptionPane.showMessageDialog(null, "All fields must be filled.");
+							clearAll();
 						}
-						clearAll();
+						
 					}
+					
 					
 				});
 				okCreate.setActionCommand("Create");
@@ -244,8 +250,8 @@ public class NewEntryPage extends JDialog {
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						clearAll();
+						okCreate.setEnabled(false);
 						setVisible(false);
-						
 					}
 				});
 				cancelButton.setActionCommand("Cancel");
@@ -253,7 +259,7 @@ public class NewEntryPage extends JDialog {
 			}
 			
 			okCreate.setEnabled(false);
-			buttonPane.setFocusTraversalPolicy(new FocusTraversalOnArray(new java.awt.Component[]{okCreate, btnNewButton, cancelButton}));
+			//buttonPane.setFocusTraversalPolicy(new FocusTraversalOnArray(new java.awt.Component[]{okCreate, btnNewButton, cancelButton}));
 	        comboBox.addActionListener(e -> validateForm());
 	        onChange(emailAddressField, this::validateForm);
 		}
@@ -277,7 +283,6 @@ public class NewEntryPage extends JDialog {
         String email = emailAddressField.getText().trim();
         boolean validEmail = EMAIL_PATTERN.matcher(email).matches();
         boolean validType = comboBox.getSelectedItem() != null;
-
         emailAddressField.setForeground(email.isEmpty() || validEmail ? Color.BLACK : Color.RED);
         okCreate.setEnabled(validEmail && validType);
     }
